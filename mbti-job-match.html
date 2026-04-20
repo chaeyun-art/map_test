@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>직장인 MBTI 궁합 테스트 ✨</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container { width: 100%; max-width: 600px; }
+
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.18);
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── INTRO ── */
+    .intro-emoji { font-size: 64px; text-align: center; margin-bottom: 16px; }
+    .intro-title { font-size: 26px; font-weight: 800; text-align: center; color: #2d1b6e; line-height: 1.4; }
+    .intro-sub   { font-size: 15px; color: #888; text-align: center; margin-top: 12px; line-height: 1.7; }
+    .intro-tags  { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
+    .tag {
+      background: #f0ecff; color: #6c47d4; font-size: 13px; font-weight: 600;
+      padding: 6px 14px; border-radius: 20px;
+    }
+
+    /* ── PROGRESS ── */
+    .progress-wrap { margin-bottom: 24px; }
+    .progress-label { font-size: 13px; color: #aaa; margin-bottom: 8px; text-align: right; }
+    .progress-bar   { background: #ede8ff; border-radius: 8px; height: 8px; overflow: hidden; }
+    .progress-fill  {
+      height: 100%; border-radius: 8px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      transition: width 0.4s ease;
+    }
+
+    /* ── QUESTION ── */
+    .q-dimension { font-size: 12px; font-weight: 700; color: #a080e8; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+    .q-text      { font-size: 20px; font-weight: 800; color: #1a1340; line-height: 1.5; margin-bottom: 28px; }
+
+    .choice-btn {
+      width: 100%; padding: 18px 20px; border: 2px solid #e8e0ff; border-radius: 16px;
+      background: #fff; color: #333; font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; text-align: left; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .choice-btn:hover { border-color: #764ba2; background: #f5f0ff; color: #4a1fa0; transform: translateY(-2px); }
+    .choice-btn .choice-icon { font-size: 22px; flex-shrink: 0; }
+    .choice-btn .choice-label { font-size: 13px; color: #b0a0d0; font-weight: 500; margin-top: 2px; }
+
+    /* ── JOB SELECTION ── */
+    .section-title { font-size: 20px; font-weight: 800; color: #1a1340; margin-bottom: 6px; }
+    .section-sub   { font-size: 14px; color: #999; margin-bottom: 20px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+
+    .select-btn {
+      padding: 14px 10px; border: 2px solid #e8e0ff; border-radius: 14px;
+      background: #fff; color: #444; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; text-align: center; line-height: 1.4;
+    }
+    .select-btn:hover  { border-color: #764ba2; background: #f5f0ff; color: #4a1fa0; }
+    .select-btn.active { border-color: #764ba2; background: #6c47d4; color: #fff; }
+
+    /* ── RESULT ── */
+    .result-header {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 20px; padding: 28px; text-align: center; margin-bottom: 24px; color: #fff;
+    }
+    .result-mbti   { font-size: 42px; font-weight: 900; letter-spacing: 3px; }
+    .result-name   { font-size: 18px; font-weight: 700; opacity: 0.9; margin-top: 4px; }
+    .result-desc   { font-size: 14px; opacity: 0.8; margin-top: 8px; line-height: 1.6; }
+    .result-traits { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+    .trait-chip    { background: rgba(255,255,255,0.2); font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+
+    .score-section { margin-bottom: 20px; }
+    .score-label { font-size: 14px; font-weight: 700; color: #555; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .score-num   { font-size: 20px; font-weight: 900; color: #6c47d4; }
+    .score-bar   { background: #ede8ff; border-radius: 8px; height: 12px; overflow: hidden; }
+    .score-fill  {
+      height: 100%; border-radius: 8px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      transition: width 1s ease 0.3s;
+    }
+
+    .compat-badge {
+      text-align: center; padding: 16px; background: #faf7ff; border-radius: 16px;
+      margin-bottom: 20px; border: 2px solid #e8e0ff;
+    }
+    .compat-emoji  { font-size: 40px; }
+    .compat-title  { font-size: 20px; font-weight: 800; color: #2d1b6e; margin-top: 6px; }
+    .compat-desc   { font-size: 14px; color: #888; margin-top: 4px; }
+
+    .info-block { background: #f9f7ff; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .info-block h3 { font-size: 14px; font-weight: 800; color: #6c47d4; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+    .info-list { list-style: none; }
+    .info-list li { font-size: 14px; color: #444; padding: 4px 0; display: flex; gap: 8px; }
+    .info-list li::before { content: '•'; color: #a080e8; font-weight: 900; }
+
+    .best-jobs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .job-chip  {
+      background: linear-gradient(135deg, #667eea, #764ba2); color: #fff;
+      font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 20px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      width: 100%; padding: 18px; border-radius: 16px; border: none;
+      background: linear-gradient(135deg, #667eea, #764ba2); color: #fff;
+      font-size: 17px; font-weight: 800; cursor: pointer; transition: all 0.2s;
+      margin-top: 8px;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(102,126,234,0.4); }
+
+    .btn-secondary {
+      width: 100%; padding: 14px; border-radius: 14px; border: 2px solid #e8e0ff;
+      background: #fff; color: #6c47d4; font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; margin-top: 10px;
+    }
+    .btn-secondary:hover { background: #f5f0ff; }
+
+    .divider { height: 1px; background: #f0ecff; margin: 20px 0; }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 20px; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .q-text { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div id="app"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════ */
+const JOBS = [
+  'IT/개발', '데이터/분석', '전략/기획', '마케팅/광고',
+  '영업/세일즈', '인사/HR', '디자인/UX', '콘텐츠/미디어',
+  '재무/회계/금융', '연구개발(R&D)', '운영/고객서비스', '법무/법률'
+];
+
+const COMPANIES = [
+  { key: '대기업', label: '대기업', sub: '삼성·LG·SK·현대 등' },
+  { key: '중견기업', label: '중견기업', sub: '안정적 중간 규모' },
+  { key: '스타트업/벤처', label: '스타트업', sub: '빠른 성장 추구' },
+  { key: '외국계', label: '외국계', sub: '글로벌 기업' },
+  { key: '공기업/공공기관', label: '공기업/공공', sub: '안정·복지 중심' },
+  { key: '중소기업', label: '중소기업', sub: '소규모·다양 경험' },
+];
+
+const MBTI_DATA = {
+  INTJ: {
+    name: '전략가', emoji: '🧠',
+    desc: '독립적이고 전략적인 사고를 가진 완벽주의자예요. 혼자 깊이 파고드는 걸 좋아하죠.',
+    traits: ['독립적', '전략적', '분석적', '완벽주의'],
+    jobScores: { 'IT/개발': 88, '데이터/분석': 93, '전략/기획': 95, '마케팅/광고': 62, '영업/세일즈': 42, '인사/HR': 58, '디자인/UX': 68, '콘텐츠/미디어': 58, '재무/회계/금융': 75, '연구개발(R&D)': 90, '운영/고객서비스': 38, '법무/법률': 78 },
+    companyScores: { '대기업': 62, '중견기업': 68, '스타트업/벤처': 82, '외국계': 90, '공기업/공공기관': 48, '중소기업': 58 },
+    strengths: ['복잡한 문제를 체계적으로 분석해요', '장기 전략 수립에 정말 탁월해요', '독립적으로 깊이 있는 업무를 잘해요'],
+    challenges: ['팀워크와 소통이 다소 어려울 수 있어요', '비효율적인 프로세스에 스트레스를 받아요', '감정적인 부분을 놓칠 수 있어요'],
+    bestJobs: ['전략기획자', '데이터 사이언티스트', '백엔드 개발자', '투자분석가', '경영 컨설턴트']
+  },
+  INTP: {
+    name: '논리술사', emoji: '🔬',
+    desc: '아이디어와 이론을 탐구하는 것을 좋아하는 사색가예요. 깊은 사고력이 강점이에요.',
+    traits: ['논리적', '창의적', '분석적', '유연한'],
+    jobScores: { 'IT/개발': 92, '데이터/분석': 90, '전략/기획': 78, '마케팅/광고': 60, '영업/세일즈': 38, '인사/HR': 52, '디자인/UX': 70, '콘텐츠/미디어': 65, '재무/회계/금융': 72, '연구개발(R&D)': 95, '운영/고객서비스': 35, '법무/법률': 70 },
+    companyScores: { '대기업': 60, '중견기업': 65, '스타트업/벤처': 88, '외국계': 85, '공기업/공공기관': 45, '중소기업': 62 },
+    strengths: ['복잡한 시스템을 논리적으로 설계해요', '독창적인 아이디어와 해결책을 잘 만들어요', '깊이 있는 연구와 탐구를 즐겨요'],
+    challenges: ['마감 기한 관리가 조금 힘들 수 있어요', '실행보다 분석에 집중하는 경향이 있어요', '대인관계나 소통이 어색할 수 있어요'],
+    bestJobs: ['소프트웨어 엔지니어', '연구원', '데이터 엔지니어', 'AI/ML 개발자', '시스템 아키텍트']
+  },
+  ENTJ: {
+    name: '지휘관', emoji: '👑',
+    desc: '타고난 리더예요. 목표를 향해 팀을 이끄는 능력이 탁월하고 결단력이 강해요.',
+    traits: ['리더십', '결단력', '전략적', '추진력'],
+    jobScores: { 'IT/개발': 72, '데이터/분석': 78, '전략/기획': 95, '마케팅/광고': 80, '영업/세일즈': 88, '인사/HR': 75, '디자인/UX': 58, '콘텐츠/미디어': 65, '재무/회계/금융': 82, '연구개발(R&D)': 75, '운영/고객서비스': 70, '법무/법률': 80 },
+    companyScores: { '대기업': 85, '중견기업': 80, '스타트업/벤처': 88, '외국계': 90, '공기업/공공기관': 55, '중소기업': 70 },
+    strengths: ['목표를 설정하고 팀을 이끄는 능력이 탁월해요', '어려운 결정을 빠르고 자신 있게 내려요', '조직의 비효율을 찾아 개선하는 걸 잘해요'],
+    challenges: ['타인의 감정을 충분히 고려하지 못할 수 있어요', '통제욕이 강해 위임이 어려울 수 있어요', '단기적 관계보다 성과에 집중하는 편이에요'],
+    bestJobs: ['경영 전략가', '프로덕트 매니저', '영업본부장', '창업가/CEO', '컨설턴트']
+  },
+  ENTP: {
+    name: '변론가', emoji: '💡',
+    desc: '아이디어가 넘치는 혁신가예요. 토론을 즐기고 새로운 도전을 두려워하지 않아요.',
+    traits: ['창의적', '도전적', '논리적', '자유로운'],
+    jobScores: { 'IT/개발': 80, '데이터/분석': 78, '전략/기획': 90, '마케팅/광고': 88, '영업/세일즈': 82, '인사/HR': 68, '디자인/UX': 72, '콘텐츠/미디어': 82, '재무/회계/금융': 65, '연구개발(R&D)': 80, '운영/고객서비스': 55, '법무/법률': 72 },
+    companyScores: { '대기업': 65, '중견기업': 68, '스타트업/벤처': 95, '외국계': 88, '공기업/공공기관': 40, '중소기업': 68 },
+    strengths: ['창의적인 아이디어로 새로운 방향을 제시해요', '복잡한 문제도 유연하게 접근해요', '설득과 논리적 대화에 강해요'],
+    challenges: ['루틴하고 반복적인 업무에 금방 지루해요', '시작은 잘하지만 마무리가 아쉬울 수 있어요', '규칙과 절차가 많은 환경이 답답해요'],
+    bestJobs: ['스타트업 기획자', '마케터', '컨설턴트', '프로덕트 오너', '사업개발(BD)']
+  },
+  INFJ: {
+    name: '옹호자', emoji: '🌙',
+    desc: '따뜻한 마음을 가진 이상주의자예요. 사람들을 돕고 세상을 더 좋게 만들고 싶어해요.',
+    traits: ['공감능력', '이상주의', '통찰력', '원칙적'],
+    jobScores: { 'IT/개발': 60, '데이터/분석': 65, '전략/기획': 78, '마케팅/광고': 72, '영업/세일즈': 55, '인사/HR': 90, '디자인/UX': 75, '콘텐츠/미디어': 82, '재무/회계/금융': 55, '연구개발(R&D)': 70, '운영/고객서비스': 68, '법무/법률': 72 },
+    companyScores: { '대기업': 62, '중견기업': 72, '스타트업/벤처': 75, '외국계': 80, '공기업/공공기관': 80, '중소기업': 65 },
+    strengths: ['사람들의 감정과 필요를 빠르게 파악해요', '조직의 장기적인 방향성과 가치를 잘 설정해요', '의미 있는 일에 높은 헌신을 보여요'],
+    challenges: ['완벽주의와 높은 기대로 번아웃이 올 수 있어요', '갈등 상황을 피하려다 문제가 쌓일 수 있어요', '비인간적인 조직 문화에서 힘들어해요'],
+    bestJobs: ['HR/조직문화 담당자', 'UX 리서처', '콘텐츠 전략가', '사회적기업가', '교육기획자']
+  },
+  INFP: {
+    name: '중재자', emoji: '🌸',
+    desc: '감수성이 풍부한 몽상가예요. 진정성 있는 일에서 큰 보람을 느껴요.',
+    traits: ['공감능력', '창의적', '이상주의', '적응력'],
+    jobScores: { 'IT/개발': 55, '데이터/분석': 58, '전략/기획': 68, '마케팅/광고': 72, '영업/세일즈': 48, '인사/HR': 80, '디자인/UX': 85, '콘텐츠/미디어': 90, '재무/회계/금융': 45, '연구개발(R&D)': 62, '운영/고객서비스': 62, '법무/법률': 58 },
+    companyScores: { '대기업': 52, '중견기업': 65, '스타트업/벤처': 80, '외국계': 80, '공기업/공공기관': 68, '중소기업': 72 },
+    strengths: ['진심 어린 공감으로 사람들과 깊은 관계를 맺어요', '창의적이고 독창적인 콘텐츠를 만들어요', '가치와 의미를 중심으로 동기부여가 돼요'],
+    challenges: ['비판이나 부정적 피드백에 상처를 받을 수 있어요', '경쟁이 치열하거나 정치적인 환경이 힘들어요', '체계적인 일정 관리가 다소 어려울 수 있어요'],
+    bestJobs: ['UX 디자이너', '카피라이터', '콘텐츠 크리에이터', 'HR 컨설턴트', '브랜드 기획자']
+  },
+  ENFJ: {
+    name: '주인공', emoji: '⭐',
+    desc: '카리스마 있는 리더예요. 사람들에게 영감을 주고 함께 성장하는 걸 좋아해요.',
+    traits: ['카리스마', '공감능력', '리더십', '열정적'],
+    jobScores: { 'IT/개발': 58, '데이터/분석': 62, '전략/기획': 80, '마케팅/광고': 88, '영업/세일즈': 85, '인사/HR': 95, '디자인/UX': 70, '콘텐츠/미디어': 82, '재무/회계/금융': 60, '연구개발(R&D)': 62, '운영/고객서비스': 75, '법무/법률': 65 },
+    companyScores: { '대기업': 80, '중견기업': 82, '스타트업/벤처': 78, '외국계': 82, '공기업/공공기관': 70, '중소기업': 72 },
+    strengths: ['팀원들을 이해하고 잠재력을 끌어내요', '설득력 있는 커뮤니케이션으로 팀을 하나로 만들어요', '조직 문화를 긍정적으로 만드는 힘이 있어요'],
+    challenges: ['타인의 필요를 우선시하다 자신이 지칠 수 있어요', '갈등 상황에서 모두를 만족시키려다 힘들어요', '비판적인 피드백을 주는 것이 어색할 수 있어요'],
+    bestJobs: ['HR/조직문화 리더', '브랜드 마케터', '교육팀장', '커뮤니티 매니저', '기업 코치']
+  },
+  ENFP: {
+    name: '활동가', emoji: '🌈',
+    desc: '열정이 넘치는 자유로운 영혼이에요. 새로운 가능성을 찾아 끊임없이 탐구해요.',
+    traits: ['열정적', '창의적', '자유로운', '사교적'],
+    jobScores: { 'IT/개발': 62, '데이터/분석': 60, '전략/기획': 82, '마케팅/광고': 92, '영업/세일즈': 85, '인사/HR': 82, '디자인/UX': 78, '콘텐츠/미디어': 90, '재무/회계/금융': 52, '연구개발(R&D)': 65, '운영/고객서비스': 70, '법무/법률': 55 },
+    companyScores: { '대기업': 62, '중견기업': 68, '스타트업/벤처': 95, '외국계': 88, '공기업/공공기관': 45, '중소기업': 72 },
+    strengths: ['새로운 아이디어와 가능성을 발굴하는 능력이 탁월해요', '사람들과 금방 친해지고 영향력을 발휘해요', '변화하는 환경에 빠르게 적응해요'],
+    challenges: ['한 가지에 오래 집중하기가 다소 어려워요', '세부적인 실무보다 큰 그림에 집중하는 편이에요', '구조화된 업무나 규칙이 많으면 답답해요'],
+    bestJobs: ['마케팅 기획자', '사업개발(BD)', '브랜드 매니저', '크리에이티브 디렉터', '이벤트 기획자']
+  },
+  ISTJ: {
+    name: '현실주의자', emoji: '📋',
+    desc: '신뢰할 수 있는 책임감 있는 일꾼이에요. 체계와 원칙을 중요하게 생각해요.',
+    traits: ['책임감', '꼼꼼함', '체계적', '신뢰성'],
+    jobScores: { 'IT/개발': 75, '데이터/분석': 80, '전략/기획': 72, '마케팅/광고': 52, '영업/세일즈': 58, '인사/HR': 70, '디자인/UX': 50, '콘텐츠/미디어': 48, '재무/회계/금융': 92, '연구개발(R&D)': 78, '운영/고객서비스': 75, '법무/법률': 88 },
+    companyScores: { '대기업': 88, '중견기업': 82, '스타트업/벤처': 55, '외국계': 70, '공기업/공공기관': 92, '중소기업': 72 },
+    strengths: ['꼼꼼하고 실수 없이 업무를 완수해요', '약속과 마감을 철저하게 지켜요', '체계적인 프로세스를 잘 따르고 개선해요'],
+    challenges: ['변화나 새로운 방식에 적응하는 데 시간이 필요해요', '창의적인 아이디어보다 검증된 방법을 선호해요', '지나치게 규칙에 얽매일 수 있어요'],
+    bestJobs: ['회계사/세무사', '재무분석가', '법무담당자', '공무원', '품질관리(QA)']
+  },
+  ISFJ: {
+    name: '수호자', emoji: '🛡️',
+    desc: '따뜻하고 헌신적인 보호자예요. 묵묵히 팀을 지원하는 진정한 팀플레이어예요.',
+    traits: ['헌신적', '꼼꼼함', '배려심', '책임감'],
+    jobScores: { 'IT/개발': 60, '데이터/분석': 65, '전략/기획': 65, '마케팅/광고': 62, '영업/세일즈': 58, '인사/HR': 88, '디자인/UX': 65, '콘텐츠/미디어': 65, '재무/회계/금융': 82, '연구개발(R&D)': 68, '운영/고객서비스': 85, '법무/법률': 75 },
+    companyScores: { '대기업': 82, '중견기업': 85, '스타트업/벤처': 60, '외국계': 68, '공기업/공공기관': 90, '중소기업': 78 },
+    strengths: ['조용하지만 팀에서 없어서는 안 될 존재예요', '세심하게 사람들을 챙기고 지원해요', '꼼꼼한 문서화와 업무 관리를 잘해요'],
+    challenges: ['자신의 의견이나 필요를 표현하는 게 어색해요', '갑작스러운 변화나 불확실성이 스트레스예요', '거절하기 어려워 과부하가 올 수 있어요'],
+    bestJobs: ['HR 담당자', '운영관리자', '경영지원 담당', '간호사/의료직', '사회복지사']
+  },
+  ESTJ: {
+    name: '사무관', emoji: '📊',
+    desc: '체계적이고 결단력 있는 관리자예요. 목표를 향해 팀을 효율적으로 이끌어요.',
+    traits: ['체계적', '결단력', '리더십', '책임감'],
+    jobScores: { 'IT/개발': 68, '데이터/분석': 72, '전략/기획': 85, '마케팅/광고': 68, '영업/세일즈': 85, '인사/HR': 78, '디자인/UX': 50, '콘텐츠/미디어': 52, '재무/회계/금융': 90, '연구개발(R&D)': 68, '운영/고객서비스': 82, '법무/법률': 85 },
+    companyScores: { '대기업': 92, '중견기업': 85, '스타트업/벤처': 60, '외국계': 72, '공기업/공공기관': 88, '중소기업': 75 },
+    strengths: ['명확한 목표와 프로세스로 팀을 효율적으로 이끌어요', '규칙과 원칙을 지키며 일관성을 유지해요', '결과 지향적으로 업무를 추진해요'],
+    challenges: ['유연성이 부족해 갈등이 생길 수 있어요', '감정적인 부분보다 업무 효율을 우선시해요', '새로운 방식보다 기존 방식을 선호해요'],
+    bestJobs: ['운영관리팀장', '재무팀장', '영업관리자', '공무원(관리직)', '법무팀장']
+  },
+  ESFJ: {
+    name: '집정관', emoji: '🤝',
+    desc: '사교적이고 배려심 깊은 협력자예요. 팀 분위기를 밝게 만드는 에너지가 있어요.',
+    traits: ['사교적', '배려심', '협력적', '책임감'],
+    jobScores: { 'IT/개발': 52, '데이터/분석': 55, '전략/기획': 68, '마케팅/광고': 82, '영업/세일즈': 88, '인사/HR': 92, '디자인/UX': 62, '콘텐츠/미디어': 72, '재무/회계/금융': 68, '연구개발(R&D)': 52, '운영/고객서비스': 88, '법무/법률': 60 },
+    companyScores: { '대기업': 82, '중견기업': 88, '스타트업/벤처': 68, '외국계': 72, '공기업/공공기관': 80, '중소기업': 80 },
+    strengths: ['팀원들 간의 관계를 잘 조율하고 분위기를 만들어요', '고객/직원 만족을 위해 열심히 노력해요', '협업과 소통이 자연스럽고 능숙해요'],
+    challenges: ['타인의 인정에 지나치게 의존할 수 있어요', '갈등을 피하려다 문제 해결이 늦어질 수 있어요', '객관적인 비판보다 분위기를 우선시할 수 있어요'],
+    bestJobs: ['HR 담당자', '영업 매니저', '고객성공(CS)팀장', '마케팅 매니저', '교육 담당자']
+  },
+  ISTP: {
+    name: '장인', emoji: '🔧',
+    desc: '실용적이고 논리적인 문제해결사예요. 손으로 만지고 분석하는 걸 좋아해요.',
+    traits: ['실용적', '논리적', '독립적', '유연한'],
+    jobScores: { 'IT/개발': 90, '데이터/분석': 85, '전략/기획': 68, '마케팅/광고': 52, '영업/세일즈': 50, '인사/HR': 50, '디자인/UX': 72, '콘텐츠/미디어': 55, '재무/회계/금융': 72, '연구개발(R&D)': 88, '운영/고객서비스': 55, '법무/법률': 65 },
+    companyScores: { '대기업': 65, '중견기업': 68, '스타트업/벤처': 85, '외국계': 82, '공기업/공공기관': 55, '중소기업': 70 },
+    strengths: ['기술적인 문제를 빠르고 효율적으로 해결해요', '압박 상황에서도 침착하게 대응해요', '실제로 동작하는 실용적인 솔루션을 만들어요'],
+    challenges: ['장기 계획이나 추상적인 업무가 어색할 수 있어요', '팀 내 소통이나 보고가 부담스러울 수 있어요', '루틴한 업무나 반복적인 행정 업무가 지루해요'],
+    bestJobs: ['시스템 엔지니어', 'DevOps 엔지니어', '데이터 분석가', '보안 전문가', 'R&D 연구원']
+  },
+  ISFP: {
+    name: '모험가', emoji: '🎨',
+    desc: '온화하고 예술적인 감각을 지닌 자유로운 영혼이에요. 현재에 충실하게 일해요.',
+    traits: ['예술적', '유연한', '온화한', '독립적'],
+    jobScores: { 'IT/개발': 58, '데이터/분석': 55, '전략/기획': 58, '마케팅/광고': 72, '영업/세일즈': 60, '인사/HR': 68, '디자인/UX': 88, '콘텐츠/미디어': 85, '재무/회계/금융': 48, '연구개발(R&D)': 62, '운영/고객서비스': 65, '법무/법률': 50 },
+    companyScores: { '대기업': 52, '중견기업': 62, '스타트업/벤처': 82, '외국계': 75, '공기업/공공기관': 60, '중소기업': 80 },
+    strengths: ['섬세한 감각으로 아름다운 결과물을 만들어요', '팀원들과 조화롭게 일하며 갈등을 피해요', '눈앞의 문제를 유연하고 창의적으로 해결해요'],
+    challenges: ['장기 계획이나 큰 그림을 그리는 게 어려울 수 있어요', '경쟁이 치열하거나 정치적인 환경이 힘들어요', '자신의 의견을 강하게 주장하기 어려워해요'],
+    bestJobs: ['UX/UI 디자이너', '브랜드 디자이너', '콘텐츠 크리에이터', '포토그래퍼', '프로덕트 디자이너']
+  },
+  ESTP: {
+    name: '사업가', emoji: '⚡',
+    desc: '활기차고 현실적인 행동파예요. 위기를 기회로 바꾸는 능력이 탁월해요.',
+    traits: ['행동적', '현실적', '사교적', '대담한'],
+    jobScores: { 'IT/개발': 65, '데이터/분석': 62, '전략/기획': 75, '마케팅/광고': 85, '영업/세일즈': 95, '인사/HR': 70, '디자인/UX': 58, '콘텐츠/미디어': 72, '재무/회계/금융': 75, '연구개발(R&D)': 55, '운영/고객서비스': 78, '법무/법률': 60 },
+    companyScores: { '대기업': 72, '중견기업': 72, '스타트업/벤처': 88, '외국계': 80, '공기업/공공기관': 48, '중소기업': 78 },
+    strengths: ['사람을 사로잡는 뛰어난 설득력과 협상력이 있어요', '위기 상황에서 빠르게 행동하고 결과를 만들어요', '현장감각이 뛰어나고 실전에 강해요'],
+    challenges: ['장기적인 계획보다 즉흥적으로 움직이는 경향이 있어요', '세부적인 행정이나 문서 업무가 지루해요', '규칙과 절차가 많은 환경이 답답해요'],
+    bestJobs: ['영업 매니저', '트레이더/딜러', '사업개발(BD)', '스타트업 창업가', '마케팅 AE']
+  },
+  ESFP: {
+    name: '연예인', emoji: '🎭',
+    desc: '에너지 넘치는 흥미진진한 엔터테이너예요. 사람들과 함께할 때 빛나요.',
+    traits: ['활발함', '사교적', '열정적', '즉흥적'],
+    jobScores: { 'IT/개발': 48, '데이터/분석': 45, '전략/기획': 62, '마케팅/광고': 88, '영업/세일즈': 90, '인사/HR': 82, '디자인/UX': 70, '콘텐츠/미디어': 88, '재무/회계/금융': 50, '연구개발(R&D)': 45, '운영/고객서비스': 85, '법무/법률': 48 },
+    companyScores: { '대기업': 65, '중견기업': 72, '스타트업/벤처': 85, '외국계': 78, '공기업/공공기관': 52, '중소기업': 82 },
+    strengths: ['밝은 에너지로 팀 분위기를 항상 좋게 만들어요', '고객과 빠르게 친해지고 신뢰를 쌓아요', '현장에서 즉흥적으로 문제를 해결해요'],
+    challenges: ['집중력이 필요한 긴 업무에 어려움을 느낄 수 있어요', '체계적인 계획이나 분석적 업무가 힘들어요', '혼자 하는 업무보다 사람과 함께하는 업무를 선호해요'],
+    bestJobs: ['영업 담당자', '이벤트 기획자', 'SNS 마케터', '고객성공(CS)', 'PR 담당자']
+  }
+};
+
+/* ═══════════════════════════════════════════
+   QUESTIONS
+═══════════════════════════════════════════ */
+const QUESTIONS = [
+  { dim: 'E/I', label: '에너지 방향',
+    text: '퇴근 후 에너지를 충전하는 방식은?',
+    a: { icon: '🏠', text: '혼자 조용히 쉬어요', sub: '혼자만의 시간이 필요해요', type: 'I' },
+    b: { icon: '🍻', text: '친구·동료와 어울려요', sub: '사람들이 있어야 에너지가 생겨요', type: 'E' }
+  },
+  { dim: 'E/I', label: '에너지 방향',
+    text: '회의에서 나는 주로 어떤 편인가요?',
+    a: { icon: '💭', text: '충분히 생각하고 나서 말해요', sub: '즉흥 발언보다 준비된 발언이 편해요', type: 'I' },
+    b: { icon: '🙋', text: '생각하면서 바로 말해요', sub: '말하면서 아이디어가 떠올라요', type: 'E' }
+  },
+  { dim: 'E/I', label: '에너지 방향',
+    text: '새 프로젝트를 시작할 때 나는?',
+    a: { icon: '📚', text: '혼자 자료 조사부터 해요', sub: '충분히 파악한 후 움직여요', type: 'I' },
+    b: { icon: '💬', text: '팀원들과 먼저 이야기해요', sub: '함께 이야기하면서 방향을 잡아요', type: 'E' }
+  },
+  { dim: 'S/N', label: '정보 인식',
+    text: '업무 보고서를 쓸 때 나는?',
+    a: { icon: '📊', text: '구체적인 수치와 사실 위주로요', sub: '데이터가 있어야 설득이 돼요', type: 'S' },
+    b: { icon: '🔮', text: '전체 흐름과 인사이트 위주로요', sub: '큰 그림과 방향성이 중요해요', type: 'N' }
+  },
+  { dim: 'S/N', label: '정보 인식',
+    text: '문제를 해결할 때 나는?',
+    a: { icon: '✅', text: '검증된 방법을 우선 써요', sub: '경험상 잘 되는 방법이 최고예요', type: 'S' },
+    b: { icon: '💡', text: '새로운 방법을 탐색해봐요', sub: '더 나은 방법이 있지 않을까 고민해요', type: 'N' }
+  },
+  { dim: 'S/N', label: '정보 인식',
+    text: '직장에서 더 관심이 가는 것은?',
+    a: { icon: '📌', text: '지금 당장 필요한 현실적인 것', sub: '구체적이고 실용적인 게 좋아요', type: 'S' },
+    b: { icon: '🚀', text: '앞으로의 트렌드와 가능성', sub: '미래를 상상하고 준비하고 싶어요', type: 'N' }
+  },
+  { dim: 'T/F', label: '판단 기준',
+    text: '팀원이 실수했을 때 나는?',
+    a: { icon: '🔍', text: '원인을 분석하고 논리적으로 피드백해요', sub: '감정보다 사실과 개선이 중요해요', type: 'T' },
+    b: { icon: '🤗', text: '감정 먼저 배려하고 조심스럽게 말해요', sub: '상처받지 않도록 배려가 먼저예요', type: 'F' }
+  },
+  { dim: 'T/F', label: '판단 기준',
+    text: '중요한 결정을 내릴 때 나는?',
+    a: { icon: '⚖️', text: '객관적인 기준과 논리로 판단해요', sub: '감정보다 데이터가 더 믿음직해요', type: 'T' },
+    b: { icon: '💞', text: '주변 사람에게 미칠 영향을 고려해요', sub: '모두에게 좋은 결정이어야 해요', type: 'F' }
+  },
+  { dim: 'T/F', label: '판단 기준',
+    text: '직장에서 더 중요하게 생각하는 것은?',
+    a: { icon: '📏', text: '공정한 평가와 명확한 기준', sub: '기준이 명확해야 신뢰가 생겨요', type: 'T' },
+    b: { icon: '🌻', text: '팀 분위기와 구성원 간의 관계', sub: '팀원이 행복해야 일도 잘돼요', type: 'F' }
+  },
+  { dim: 'J/P', label: '생활 방식',
+    text: '업무 마감 기한은 어떻게 다루나요?',
+    a: { icon: '📅', text: '미리미리 완료하는 편이에요', sub: '여유 있게 끝내야 안심이 돼요', type: 'J' },
+    b: { icon: '⚡', text: '마감 직전에 집중력이 폭발해요', sub: '압박이 있어야 오히려 잘 돼요', type: 'P' }
+  },
+  { dim: 'J/P', label: '생활 방식',
+    text: '나의 업무 환경·파일 관리는?',
+    a: { icon: '🗂️', text: '폴더별로 깔끔하게 정리해요', sub: '체계가 있어야 일이 편해요', type: 'J' },
+    b: { icon: '🌀', text: '나만 알 수 있는 방식으로 해요', sub: '어디 있는지 나는 다 알아요', type: 'P' }
+  },
+  { dim: 'J/P', label: '생활 방식',
+    text: '갑작스럽게 계획이 바뀌면?',
+    a: { icon: '😤', text: '당황스럽고 다시 정리하고 싶어요', sub: '계획대로 가야 안정적이에요', type: 'J' },
+    b: { icon: '😄', text: '오히려 재미있을 것 같아요', sub: '즉흥이 더 신나는 경우도 있어요', type: 'P' }
+  }
+];
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let state = {
+  screen: 'intro', // intro | quiz | jobSelect | result
+  qIndex: 0,
+  answers: { E:0, I:0, S:0, N:0, T:0, F:0, J:0, P:0 },
+  selectedJob: null,
+  selectedCompany: null,
+  mbtiType: null
+};
+
+/* ═══════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════ */
+function render() {
+  const app = document.getElementById('app');
+  if (state.screen === 'intro')     app.innerHTML = renderIntro();
+  else if (state.screen === 'quiz') app.innerHTML = renderQuiz();
+  else if (state.screen === 'jobSelect') app.innerHTML = renderJobSelect();
+  else if (state.screen === 'result')    app.innerHTML = renderResult();
+  bindEvents();
+}
+
+/* ── INTRO ── */
+function renderIntro() {
+  return `
+  <div class="card">
+    <div class="intro-emoji">🔮</div>
+    <h1 class="intro-title">나의 MBTI,<br>지금 직무·회사랑 잘 맞을까?</h1>
+    <p class="intro-sub">
+      잡코리아·원티드·블라인드 후기를 기반으로 만든<br>
+      한국 직장인 맞춤 MBTI 궁합 테스트예요 ✨
+    </p>
+    <div class="intro-tags">
+      <span class="tag">⏱️ 약 3분</span>
+      <span class="tag">🇰🇷 한국 직장 특화</span>
+      <span class="tag">🏢 16가지 MBTI 분석</span>
+    </div>
+    <button class="btn-primary" id="btn-start">테스트 시작하기 →</button>
+  </div>`;
+}
+
+/* ── QUIZ ── */
+function renderQuiz() {
+  const q = QUESTIONS[state.qIndex];
+  const total = QUESTIONS.length;
+  const pct = Math.round((state.qIndex / total) * 100);
+  return `
+  <div class="card">
+    <div class="progress-wrap">
+      <div class="progress-label">${state.qIndex + 1} / ${total}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="q-dimension">${q.label} · ${q.dim}</div>
+    <div class="q-text">${q.text}</div>
+    <button class="choice-btn" data-choice="a">
+      <span class="choice-icon">${q.a.icon}</span>
+      <div>
+        <div>${q.a.text}</div>
+        <div class="choice-label">${q.a.sub}</div>
+      </div>
+    </button>
+    <button class="choice-btn" data-choice="b">
+      <span class="choice-icon">${q.b.icon}</span>
+      <div>
+        <div>${q.b.text}</div>
+        <div class="choice-label">${q.b.sub}</div>
+      </div>
+    </button>
+  </div>`;
+}
+
+/* ── JOB SELECT ── */
+function renderJobSelect() {
+  const jobBtns = JOBS.map(j =>
+    `<button class="select-btn ${state.selectedJob === j ? 'active' : ''}" data-job="${j}">${j}</button>`
+  ).join('');
+  const compBtns = COMPANIES.map(c =>
+    `<button class="select-btn ${state.selectedCompany === c.key ? 'active' : ''}" data-company="${c.key}">
+      <div>${c.label}</div><div style="font-size:11px;opacity:0.7;margin-top:2px">${c.sub}</div>
+    </button>`
+  ).join('');
+  return `
+  <div class="card">
+    <div style="font-size:36px;text-align:center;margin-bottom:12px">🏢</div>
+    <h2 class="section-title">현재 직무·회사를 알려주세요!</h2>
+    <p class="section-sub">더 정확한 궁합 분석을 위해 필요해요</p>
+    <div class="divider"></div>
+    <h3 class="section-title" style="font-size:16px;margin-bottom:4px">💼 현재 직무</h3>
+    <p class="section-sub" style="margin-bottom:12px">가장 가까운 직무를 선택해주세요</p>
+    <div class="grid-2">${jobBtns}</div>
+    <div class="divider"></div>
+    <h3 class="section-title" style="font-size:16px;margin-bottom:4px">🏬 현재 회사 유형</h3>
+    <p class="section-sub" style="margin-bottom:12px">어떤 회사에서 일하고 계세요?</p>
+    <div class="grid-3">${compBtns}</div>
+    <button class="btn-primary ${(!state.selectedJob || !state.selectedCompany) ? 'btn-disabled' : ''}"
+      id="btn-result" ${(!state.selectedJob || !state.selectedCompany) ? 'disabled' : ''}>
+      궁합 결과 보기 ✨
+    </button>
+  </div>`;
+}
+
+/* ── RESULT ── */
+function renderResult() {
+  const d = MBTI_DATA[state.mbtiType];
+  const jobScore  = d.jobScores[state.selectedJob] || 50;
+  const compScore = d.companyScores[state.selectedCompany] || 50;
+  const overall   = Math.round(jobScore * 0.55 + compScore * 0.45);
+
+  const badge = getCompatBadge(overall);
+
+  const strengthsHTML = d.strengths.map(s => `<li>${s}</li>`).join('');
+  const challengesHTML = d.challenges.map(c => `<li>${c}</li>`).join('');
+  const bestJobsHTML = d.bestJobs.map(j => `<span class="job-chip">${j}</span>`).join('');
+
+  return `
+  <div class="card">
+    <div class="result-header">
+      <div style="font-size:48px">${d.emoji}</div>
+      <div class="result-mbti">${state.mbtiType}</div>
+      <div class="result-name">${d.name}</div>
+      <div class="result-desc">${d.desc}</div>
+      <div class="result-traits">
+        ${d.traits.map(t => `<span class="trait-chip">${t}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="compat-badge">
+      <div class="compat-emoji">${badge.emoji}</div>
+      <div class="compat-title">${badge.title}</div>
+      <div class="compat-desc">${badge.desc}</div>
+    </div>
+
+    <div class="score-section">
+      <div class="score-label">
+        <span>💼 직무 궁합 <span style="font-size:12px;color:#bbb">(${state.selectedJob})</span></span>
+        <span class="score-num">${jobScore}점</span>
+      </div>
+      <div class="score-bar"><div class="score-fill" id="fill-job" style="width:0%"></div></div>
+    </div>
+    <div class="score-section">
+      <div class="score-label">
+        <span>🏢 회사 문화 궁합 <span style="font-size:12px;color:#bbb">(${state.selectedCompany})</span></span>
+        <span class="score-num">${compScore}점</span>
+      </div>
+      <div class="score-bar"><div class="score-fill" id="fill-comp" style="width:0%"></div></div>
+    </div>
+    <div class="score-section" style="margin-bottom:24px">
+      <div class="score-label">
+        <span>⭐ 종합 궁합 점수</span>
+        <span class="score-num" style="font-size:26px">${overall}점</span>
+      </div>
+      <div class="score-bar" style="height:16px"><div class="score-fill" id="fill-overall" style="width:0%"></div></div>
+    </div>
+
+    <div class="info-block">
+      <h3>✅ 현재 직무에서의 강점</h3>
+      <ul class="info-list">${strengthsHTML}</ul>
+    </div>
+
+    <div class="info-block">
+      <h3>⚠️ 주의해야 할 부분</h3>
+      <ul class="info-list">${challengesHTML}</ul>
+    </div>
+
+    <div class="info-block">
+      <h3>🚀 나에게 잘 맞는 직무 추천</h3>
+      <p style="font-size:13px;color:#999;margin-bottom:12px">원티드·잡코리아 기반으로 추천드려요</p>
+      <div class="best-jobs">${bestJobsHTML}</div>
+    </div>
+
+    <button class="btn-secondary" id="btn-retry">🔄 다시 테스트하기</button>
+  </div>`;
+}
+
+function getCompatBadge(score) {
+  if (score >= 88) return { emoji: '💘', title: '천생연분이에요!', desc: '직무·회사 모두 딱 맞아요. 지금 자리 소중히 여겨요!' };
+  if (score >= 75) return { emoji: '💚', title: '잘 맞는 편이에요!', desc: '큰 불편함 없이 성과를 낼 수 있는 환경이에요.' };
+  if (score >= 60) return { emoji: '💛', title: '나쁘지 않아요', desc: '노력하면 충분히 잘 할 수 있어요. 약점을 보완해보세요!' };
+  if (score >= 45) return { emoji: '🧡', title: '조금 힘들 수 있어요', desc: '현재 환경이 나의 강점을 못 살릴 수 있어요. 커리어 점검 필요!' };
+  return { emoji: '❤️', title: '변화가 필요할 수 있어요', desc: '지금 직무·회사가 나의 성향과 많이 다를 수 있어요.' };
+}
+
+/* ═══════════════════════════════════════════
+   EVENTS
+═══════════════════════════════════════════ */
+function bindEvents() {
+  const $ = id => document.getElementById(id);
+
+  if (state.screen === 'intro') {
+    $('btn-start').addEventListener('click', () => {
+      state.screen = 'quiz';
+      state.qIndex = 0;
+      state.answers = { E:0, I:0, S:0, N:0, T:0, F:0, J:0, P:0 };
+      render();
+    });
+  }
+
+  if (state.screen === 'quiz') {
+    document.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const choice = btn.dataset.choice;
+        const q = QUESTIONS[state.qIndex];
+        const picked = choice === 'a' ? q.a : q.b;
+        state.answers[picked.type]++;
+
+        if (state.qIndex < QUESTIONS.length - 1) {
+          state.qIndex++;
+          render();
+        } else {
+          // Calculate MBTI
+          const E = state.answers.E >= state.answers.I ? 'E' : 'I';
+          const S = state.answers.S >= state.answers.N ? 'S' : 'N';
+          const T = state.answers.T >= state.answers.F ? 'T' : 'F';
+          const J = state.answers.J >= state.answers.P ? 'J' : 'P';
+          state.mbtiType = E + S + T + J;
+          state.screen = 'jobSelect';
+          render();
+        }
+      });
+    });
+  }
+
+  if (state.screen === 'jobSelect') {
+    document.querySelectorAll('[data-job]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedJob = btn.dataset.job;
+        render();
+      });
+    });
+    document.querySelectorAll('[data-company]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedCompany = btn.dataset.company;
+        render();
+      });
+    });
+    const resultBtn = $('btn-result');
+    if (resultBtn && !resultBtn.disabled) {
+      resultBtn.addEventListener('click', () => {
+        state.screen = 'result';
+        render();
+        // Animate bars after render
+        setTimeout(() => {
+          const d = MBTI_DATA[state.mbtiType];
+          const jobScore  = d.jobScores[state.selectedJob] || 50;
+          const compScore = d.companyScores[state.selectedCompany] || 50;
+          const overall   = Math.round(jobScore * 0.55 + compScore * 0.45);
+          const fj = document.getElementById('fill-job');
+          const fc = document.getElementById('fill-comp');
+          const fo = document.getElementById('fill-overall');
+          if (fj) fj.style.width = jobScore + '%';
+          if (fc) fc.style.width = compScore + '%';
+          if (fo) fo.style.width = overall + '%';
+        }, 100);
+      });
+    }
+  }
+
+  if (state.screen === 'result') {
+    $('btn-retry').addEventListener('click', () => {
+      state = { screen: 'intro', qIndex: 0, answers: { E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0 }, selectedJob: null, selectedCompany: null, mbtiType: null };
+      render();
+    });
+    // Animate bars on load
+    setTimeout(() => {
+      const d = MBTI_DATA[state.mbtiType];
+      const jobScore  = d.jobScores[state.selectedJob] || 50;
+      const compScore = d.companyScores[state.selectedCompany] || 50;
+      const overall   = Math.round(jobScore * 0.55 + compScore * 0.45);
+      const fj = document.getElementById('fill-job');
+      const fc = document.getElementById('fill-comp');
+      const fo = document.getElementById('fill-overall');
+      if (fj) fj.style.width = jobScore + '%';
+      if (fc) fc.style.width = compScore + '%';
+      if (fo) fo.style.width = overall + '%';
+    }, 100);
+  }
+}
+
+/* ── INIT ── */
+render();
+</script>
+</body>
+</html>
